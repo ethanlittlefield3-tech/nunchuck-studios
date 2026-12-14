@@ -9,11 +9,12 @@
       "stage": "prototype",
       "status": "building",
       "next": [
-        "First heist: the Suburb House, the owner and the Roomba",
-        "Nine shared lives and ghost cats",
-        "The pink cuddle room hideout"
+        "The pink cuddle room hideout",
+        "A stash and unlocks between heists",
+        "A second house: Grandma's Cottage"
       ],
       "updates": [
+        { "t": "2026-12-14T07:51:56Z", "m": "Phase 2, the first heist: 1 to 4 cats sneak the Golden Tuna Can out of the Suburb House past the owner and the Roomba, on nine shared lives" },
         { "t": "2026-12-14T05:49:53Z", "m": "Phase 1, Kitchen Chaos: up to 7 cats knock 27 things off the counters" }
       ]
     },

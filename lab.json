@@ -1,0 +1,26 @@
+{
+  "projects": [
+    {
+      "id": "scrapwar",
+      "title": "SCRAPWAR",
+      "repo": "ethanlittlefield3-tech/scrapwar",
+      "url": "https://ethanlittlefield3-tech.github.io/scrapwar/",
+      "color": "#FFB21A",
+      "stage": "beta",
+      "status": "building",
+      "next": [
+        "Phone and touch controls",
+        "More ways to wreck the arena",
+        "Garage and HUD polish"
+      ],
+      "updates": [
+        { "t": "2026-12-14T03:21:54Z", "m": "Smoke test (host + 2 friends, solo) on every push" },
+        { "t": "2026-12-14T01:10:09Z", "m": "Hazard consoles, fuel depots with spreading fire, burning wrecks, venting gas tanks and jump pads" },
+        { "t": "2026-12-14T01:01:03Z", "m": "Garage look customization, presets, part compare, HUD compass, damage numbers, MVP results" },
+        { "t": "2026-12-14T01:00:14Z", "m": "Visual effects pass: damage states, fuller explosions, ambience, weather per match" },
+        { "t": "2026-12-14T00:20:21Z", "m": "Boss super weapons with limited shots, and a clearer scavenge prompt" },
+        { "t": "2026-12-14T00:04:46Z", "m": "Xbox controller support: analog move and aim, triggers fire, light rumble" }
+      ]
+    }
+  ]
+}

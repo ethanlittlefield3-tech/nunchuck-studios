@@ -30,3 +30,28 @@ Live at https://ethanlittlefield3-tech.github.io/nunchuck-studios/
 Each game has its own share link: the page address plus `#id`, for example `#scrapwar`.
 
 The page is plain HTML with no build step. Open it through any local web server (`python3 -m http.server`) to try it.
+
+## The Lab (games in development)
+
+The **Lab** switch in the header opens Mission Control: a radar of every project, one panel per game in development, and a signal feed of recent changes. Share it with the page address plus `#lab`.
+
+Add a project to `lab.json`:
+
+```json
+{
+  "id": "mygame",
+  "title": "MY GAME",
+  "repo": "ethanlittlefield3-tech/mygame",
+  "url": "https://ethanlittlefield3-tech.github.io/mygame/",
+  "color": "#9BFF5A",
+  "stage": "prototype",
+  "status": "building",
+  "next": ["What's coming next", "One line each"],
+  "updates": []
+}
+```
+
+- `stage` is `concept`, `prototype`, `beta` or `live`. The closer to launch, the closer to the radar's middle.
+- `status` is `building`, `testing`, `almost` or `paused`.
+- With a public `repo`, the feed reads its newest commits from GitHub on its own (kept for 5 minutes per visitor). `updates` is the fallback when GitHub can't be reached: `{ "t": "2026-12-14T01:00:00Z", "m": "What changed" }`.
+- `url` adds a "Try the build" button. Leave it out for games nobody can play yet.

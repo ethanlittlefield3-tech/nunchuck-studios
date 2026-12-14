@@ -180,6 +180,70 @@ body.ready #top{opacity:1;transform:none}
 #now{opacity:0;transition:opacity .6s .5s}
 body.ready #now{opacity:1}
 
+
+/* ---------- Games | Lab switch ---------- */
+.seg{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);display:flex;padding:3px;border:1px solid var(--line);border-radius:8px;background:#0E1512b3;backdrop-filter:blur(6px)}
+.seg button{height:30px;padding:0 14px;border-radius:5px;font:700 12px/1 var(--disp);letter-spacing:.2em;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ember);color:#160A04}
+.seg button:not([aria-pressed=true]):hover{color:var(--ink)}
+.seg .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--live);margin-left:7px;vertical-align:1px;animation:blink 1.4s steps(2) infinite}
+.seg button[aria-pressed=true] .dot{background:#160A04}
+body.lab #top{background:linear-gradient(180deg,#070B09 75%,#070B0900);padding-bottom:22px}
+body.lab #stage,body.lab #now,body.lab #wire{opacity:0;pointer-events:none;visibility:hidden}
+
+/* ---------- the Lab ---------- */
+#lab{position:fixed;inset:0;z-index:4;overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;
+  padding:calc(env(safe-area-inset-top) + 76px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 16px)}
+body.lab #lab{opacity:1;visibility:visible;transition:opacity .35s}
+.lw{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px}
+.lh{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lh h2{margin:0;font:800 clamp(28px,6vw,44px)/1.05 var(--disp);letter-spacing:.05em}
+.lh p{margin:4px 0 0;color:var(--dim);font-size:15px}
+.live{font:700 11px/1 var(--disp);letter-spacing:.24em;color:var(--live);display:flex;align-items:center;gap:7px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:blink 1.4s steps(2) infinite}
+.box{position:relative;border:1px solid #2E4237;border-radius:12px;background:linear-gradient(180deg,#13201Acc,#0B120Ecc);padding:14px}
+.box > h3{margin:0 0 10px;font:700 11px/1 var(--disp);letter-spacing:.3em;color:var(--mute)}
+#radarBox{display:flex;flex-direction:column;align-self:start}
+.ghost{text-decoration:none}
+#radar{width:100%;aspect-ratio:1;display:block;cursor:pointer;touch-action:manipulation}
+.rings{margin-top:8px;font:500 12.5px/1.3 var(--body);color:var(--mute);text-align:center}
+.side{display:grid;gap:16px;align-content:start}
+.mc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.mp{position:relative;border:1px solid #2E4237;border-radius:12px;background:linear-gradient(180deg,#16241D,#0C1310);padding:14px 14px 12px;transition:border-color .3s,box-shadow .3s}
+.mp.hi{border-color:#FF6A2Baa;box-shadow:0 0 0 1px #FF6A2B55,0 0 30px #FF6A2B33}
+.mp .tp{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mp b{font:800 21px/1.05 var(--disp);letter-spacing:.05em}
+.st{display:flex;align-items:center;gap:7px;font:700 10.5px/1 var(--disp);letter-spacing:.2em;white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:blink 1.1s steps(2) infinite}
+.st.building{color:var(--ember)}.st.testing{color:var(--dev)}.st.almost{color:var(--live)}.st.paused{color:var(--mute)}.st.paused i{animation:none}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+.track span{position:relative;height:5px;border-radius:3px;background:#22302A}
+.track span.done{background:var(--ember)}
+.track span.now{background:linear-gradient(90deg,var(--ember),#FF6A2B33);background-size:200% 100%;animation:flow 1.6s linear infinite}
+@keyframes flow{from{background-position:100% 0}to{background-position:-100% 0}}
+.tl2{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font:600 10.5px/1.2 var(--body);color:var(--mute);letter-spacing:.04em}
+.tl2 .now{color:var(--ink)}
+.ls{margin-top:12px;padding:9px 10px;border-radius:8px;background:#0A100D;border:1px solid var(--line);font-size:13.5px;line-height:1.4;color:#CFDAD2}
+.ls em{display:block;font:700 10px/1 var(--disp);letter-spacing:.24em;color:var(--mute);font-style:normal;margin-bottom:5px}
+.ls em u{text-decoration:none;color:var(--ember)}
+.nx{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:13.5px;color:#CFDAD2}
+.nx li{display:flex;gap:8px;align-items:baseline}.nx li::before{content:"";flex:none;width:7px;height:7px;border:1.5px solid var(--ember);border-radius:2px;transform:translateY(-1px)}
+.nxh{margin-top:12px;font:700 10px/1 var(--disp);letter-spacing:.24em;color:var(--mute)}
+.mp .acts{margin-top:12px}
+.mp .play,.mp .ghost{min-height:44px;font-size:14px}
+.mp .play{flex:1 1 140px;letter-spacing:.12em}
+.empty{border:1px dashed #2E4237;border-radius:12px;display:grid;place-items:center;text-align:center;padding:22px;color:var(--mute);font-size:14px;min-height:150px}
+.empty b{display:block;font:700 12px/1 var(--disp);letter-spacing:.24em;color:var(--dim);margin-bottom:8px}
+#feed{margin:0;padding:0;list-style:none;font:500 13.5px/1.4 var(--body);max-height:420px;overflow:auto}
+#feed li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid #1C2A23;animation:rise .4s both}
+#feed li:first-child{border-top:0}
+#feed time{font:600 12px/1.4 var(--body);color:var(--mute)}
+#feed .pj{font:700 10.5px/1 var(--disp);letter-spacing:.16em;margin-right:7px}
+#feed .nw{font:700 9.5px/1 var(--disp);letter-spacing:.16em;color:#160A04;background:var(--ember);border-radius:3px;padding:3px 5px 2px;margin-right:6px}
+.src{margin-top:8px;font-size:12px;color:var(--mute)}
+@media (max-width:860px){.lw{grid-template-columns:minmax(0,1fr)}#radarBox{max-width:340px;width:100%;justify-self:center}}
+@media (max-width:520px){body.lab #top{padding-bottom:70px}#feed{max-height:none}.seg{top:calc(env(safe-area-inset-top) + 64px)}#lab{padding-top:calc(env(safe-area-inset-top) + 116px)}.seg button{padding:0 12px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   #splash *{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
@@ -212,6 +276,7 @@ body.ready #now{opacity:1}
 
 <header id="top">
   <a class="brand" href="./" aria-label="Nunchuck Studios home"><svg aria-hidden="true"><use href="#logo"/></svg><span>NUNCHUCK<em>STUDIOS</em></span></a>
+  <div class="seg" role="group" aria-label="View"><button id="vGames" aria-pressed="true">GAMES</button><button id="vLab" aria-pressed="false">LAB<span class="dot" aria-hidden="true"></span></button></div>
   <div class="tools">
     <button class="tb" id="bList" aria-label="All games"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">All games</span></button>
     <button class="tb" id="bShare" aria-label="Share this page"><svg class="ic"><use href="#i-share"/></svg><span class="lbl">Share</span></button>
@@ -223,6 +288,18 @@ body.ready #now{opacity:1}
   <div class="t" id="nowT">&nbsp;</div>
   <div id="hint"></div>
 </footer>
+
+<section id="lab" aria-label="Lab: games in development">
+  <div class="lw">
+    <div class="lh"><div><h2>The Lab</h2><p>Games being built right now, what just changed and what's coming next.</p></div><div class="live" id="liveTag">LIVE SIGNAL</div></div>
+    <div class="box" id="radarBox"><h3>RADAR</h3><canvas id="radar" aria-label="Radar of projects. Closer to the middle means closer to launch."></canvas>
+      <div class="rings">The closer to the middle, the closer to launch.</div></div>
+    <div class="side">
+      <div class="mc" id="mc"></div>
+      <div class="box"><h3>SIGNAL FEED</h3><ul id="feed"></ul><div class="src" id="src"></div></div>
+    </div>
+  </div>
+</section>
 
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="dPanel"></div></div>
 <div id="list" role="dialog" aria-modal="true" aria-label="All games" ></div>
@@ -497,7 +574,7 @@ addEventListener('keydown', (e) => {
   const sp = $('splash'); if (sp && !sp.classList.contains('out')) return;
   if (e.target.matches('input,textarea')) { if (e.key === 'Escape') closeAll(); return; }
   if (e.key === 'Escape') { closeAll(); return; }
-  if (M.open || $('list').classList.contains('open')) return;
+  if (M.open || $('list').classList.contains('open') || VIEW === 'lab') return;
   const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (dir) { e.preventDefault(); nudge(...dir); setHint('key'); }
   else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button,a')) { e.preventDefault(); pick(M.focus); }
@@ -516,6 +593,8 @@ function pollPad(dt) {
   if (any && !M.pad) { M.pad = true; setHint('pad'); }
   if (!M.pad) return;
   const listOpen = $('list').classList.contains('open');
+  if (press(4)) setView('games'); if (press(5)) setView('lab');
+  if (VIEW === 'lab') { if (press(1)) setView('games'); if (ly) $('lab').scrollTop += ly * dt * 900; return; }
   if (press(1)) { closeAll(); return; }
   if (M.open || listOpen) {
     if (press(0)) { const a = document.querySelector(M.open ? '#dPanel .play' : '#list .li'); if (a) a.click(); }
@@ -530,7 +609,7 @@ addEventListener('gamepadconnected', () => { M.pad = true; setHint('pad'); });
 
 function setHint(mode) {
   const h = $('hint');
-  if (mode === 'pad') h.innerHTML = '<kbd>L</kbd> spin &nbsp; <kbd>A</kbd> open &nbsp; <kbd>B</kbd> back &nbsp; <kbd>Y</kbd> all games';
+  if (mode === 'pad') h.innerHTML = '<kbd>L</kbd> spin &nbsp; <kbd>A</kbd> open &nbsp; <kbd>B</kbd> back &nbsp; <kbd>RB</kbd> Lab';
   else if (mode === 'key') h.innerHTML = '<kbd>←↑↓→</kbd> move &nbsp; <kbd>Enter</kbd> open &nbsp; <kbd>Esc</kbd> back';
   else if (matchMedia('(pointer:coarse)').matches) h.textContent = 'Swipe any way to spin · tap a game';
   else h.textContent = 'Drag or scroll any way to spin · click a game';
@@ -577,7 +656,7 @@ function openDetail(it) {
 function closeAll() {
   const was = M.open || $('list').classList.contains('open');
   M.open = false; $('detail').classList.remove('open'); $('list').classList.remove('open');
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash && location.hash !== '#lab') history.replaceState(null, '', location.pathname + location.search);
   if (was && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   bump();
 }
@@ -600,9 +679,129 @@ $('list').addEventListener('click', (e) => {
 });
 $('bList').addEventListener('click', openList);
 addEventListener('hashchange', () => { // a shared link to one game opens it
-  const h = decodeURIComponent(location.hash.slice(1)); const c = h && CARDS.find((x) => x.it.id === h);
+  const h = decodeURIComponent(location.hash.slice(1)); if (h === 'lab') { setView('lab', false); return; } const c = h && CARDS.find((x) => x.it.id === h);
+  if (c) setView('games', false);
   if (c && !(M.open && $('dTitle') && $('dTitle').textContent === c.it.title)) { $('list').classList.remove('open'); spinTo(c); openDetail(c.it); }
 });
+
+
+// ---------- the Lab: mission control + signal feed ----------
+const STAGES = ['concept', 'prototype', 'beta', 'live'];
+const STAGE_NAME = { concept: 'Concept', prototype: 'Prototype', beta: 'Beta', live: 'Launch' };
+const STAT_NAME = { building: 'BUILDING', testing: 'TESTING', almost: 'ALMOST THERE', paused: 'PAUSED' };
+const LAB = { projects: [], feed: [], loaded: false, blips: [], sweep: 0, hi: null, raf: 0, live: false };
+const ago = (t) => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 90 ? 'now' : s < 3600 ? Math.round(s / 60) + 'm' : s < 86400 ? Math.round(s / 3600) + 'h' : Math.round(s / 86400) + 'd'; };
+const clean = (m) => { const l = String(m || '').split('\n')[0].trim(); return l.length > 140 ? l.slice(0, 137).replace(/[\s,;:]+\S*$/, '') + '…' : l; };
+async function commits(repo) { // newest pushes from GitHub, kept for 5 minutes so visitors stay well under GitHub's limit
+  const key = 'ns-lab:' + repo;
+  try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.at < 300000) return c.list; } catch (e) { }
+  const r = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=12`, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error('github ' + r.status);
+  const list = (await r.json()).map((c) => ({ t: c.commit && c.commit.committer && c.commit.committer.date, m: clean(c.commit && c.commit.message) }))
+    .filter((c) => c.t && c.m && !/^merge\b/i.test(c.m));
+  try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), list })); } catch (e) { }
+  return list;
+}
+async function loadLab() {
+  let data = { projects: [] };
+  try { const r = await fetch('lab.json', { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (e) { }
+  LAB.projects = (data.projects || []).filter((p) => p && p.id && p.title && p.hidden !== true).map((p) => ({ ...p, stage: STAGES.includes(p.stage) ? p.stage : 'concept', status: STAT_NAME[p.status] ? p.status : 'building', ups: (p.updates || []).map((u) => ({ t: Date.parse(u.t), m: clean(u.m) })).filter((u) => u.t) }));
+  let live = 0;
+  await Promise.all(LAB.projects.map(async (p) => {
+    if (!p.repo) return;
+    try { const l = await commits(p.repo); if (l.length) { p.ups = l.map((u) => ({ t: Date.parse(u.t), m: u.m })); live++; } } catch (e) { }
+  }));
+  LAB.live = live > 0;
+  LAB.projects.forEach((p) => p.ups.sort((a, b) => b.t - a.t));
+  LAB.feed = LAB.projects.flatMap((p) => p.ups.map((u) => ({ ...u, p }))).sort((a, b) => b.t - a.t).slice(0, 30);
+  LAB.loaded = true; drawLab();
+}
+function drawLab() {
+  const P = LAB.projects;
+  $('mc').innerHTML = P.map((p) => {
+    const si = STAGES.indexOf(p.stage), last = p.ups[0];
+    return `<article class="mp" id="mp-${esc(p.id)}" style="--pc:${esc(p.color || '#FF6A2B')}">
+      <div class="tp"><b>${esc(p.title)}</b><span class="st ${p.status}"><i></i>${STAT_NAME[p.status]}</span></div>
+      <div class="track" aria-label="Stage: ${STAGE_NAME[p.stage]}">${STAGES.map((s, i) => `<span class="${i < si ? 'done' : i === si ? 'now' : ''}"></span>`).join('')}</div>
+      <div class="tl2">${STAGES.map((s, i) => `<span class="${i === si ? 'now' : ''}">${STAGE_NAME[s]}</span>`).join('')}</div>
+      ${last ? `<div class="ls"><em>LAST SIGNAL · <u>${ago(last.t)}${ago(last.t) === 'now' ? '' : ' ago'}</u></em>${esc(last.m)}</div>` : ''}
+      ${p.next && p.next.length ? `<div class="nxh">COMING NEXT</div><ul class="nx">${p.next.slice(0, 4).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${p.url || p.repo ? `<div class="acts">${p.url ? `<a class="play" href="${esc(p.url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>TRY THE BUILD</a>` : ''}${p.repo ? `<a class="ghost" href="https://github.com/${esc(p.repo)}/commits" target="_blank" rel="noopener">All changes</a>` : ''}</div>` : ''}
+    </article>`;
+  }).join('') + `<div class="empty"><div><b>NEXT PROJECT</b>The next game boots up here as soon as work starts.</div></div>`;
+  const newest = LAB.feed[0] ? LAB.feed[0].t : 0;
+  $('feed').innerHTML = LAB.feed.length ? LAB.feed.map((u, i) => `<li style="animation-delay:${Math.min(i, 10) * 40}ms"><time datetime="${new Date(u.t).toISOString()}">${ago(u.t)}</time><span>${Date.now() - u.t < 86400000 ? '<span class="nw">NEW</span>' : ''}<span class="pj" style="color:${esc(u.p.color || '#FF6A2B')}">${esc(u.p.title)}</span>${esc(u.m)}</span></li>`).join('') : '<li><time>—</time><span>No signals yet.</span></li>';
+  $('src').textContent = LAB.live ? 'Straight from each game’s GitHub pushes. Refreshes every few minutes.' : 'Showing the last saved updates. Live updates come back when GitHub can be reached.';
+  $('liveTag').style.visibility = LAB.live ? 'visible' : 'hidden';
+  // radar blips: angle from the name, distance from the stage (the middle is launch)
+  LAB.blips = P.map((p) => {
+    let h = 0; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const ang = (h % 360) / 180 * Math.PI, rr = [0.86, 0.62, 0.38, 0.14][STAGES.indexOf(p.stage)];
+    const age = p.ups[0] ? (Date.now() - p.ups[0].t) / 3600000 : 999;
+    return { p, ang, rr, heat: Math.max(0.15, 1 - Math.log10(1 + age) / 2.2), flare: 0 };
+  });
+}
+function radarFrame(dt) {
+  const cv = $('radar'), w = cv.clientWidth; if (!w) return;
+  const d = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(w * d)) { cv.width = cv.height = Math.round(w * d); }
+  const g = cv.getContext('2d'), c = w / 2, R = w / 2 - 6;
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, w);
+  const prev = LAB.sweep; LAB.sweep = (LAB.sweep + dt * (RM ? 0 : 1.15)) % (Math.PI * 2);
+  g.fillStyle = '#0A100D'; g.beginPath(); g.arc(c, c, R, 0, 6.29); g.fill();
+  g.lineWidth = 1;
+  for (let i = 1; i <= 4; i++) { g.strokeStyle = i === 4 ? '#2E4237' : '#1E2C25'; g.beginPath(); g.arc(c, c, R * i / 4, 0, 6.29); g.stroke(); }
+  g.strokeStyle = '#1E2C25'; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI; g.beginPath(); g.moveTo(c + Math.cos(a) * R, c + Math.sin(a) * R); g.lineTo(c - Math.cos(a) * R, c - Math.sin(a) * R); g.stroke(); }
+  g.fillStyle = '#5E6E64'; g.font = `700 ${Math.max(9, w / 42)}px Oxanium, sans-serif`; g.textAlign = 'center';
+  ['CONCEPT', 'PROTOTYPE', 'BETA'].forEach((n, i) => g.fillText(n, c, c - R * (4 - i) / 4 + Math.max(12, w / 30)));
+  g.fillStyle = '#9BFF5A'; g.fillText('LAUNCH', c, c + Math.max(20, w / 20));
+  // launch core
+  const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 500);
+  g.fillStyle = `rgba(155,255,90,${0.25 + 0.25 * pulse})`; g.beginPath(); g.arc(c, c, 4 + pulse * 2, 0, 6.29); g.fill();
+  // the beam
+  if (!RM) {
+    for (let k = 0; k < 24; k++) {
+      const a0 = LAB.sweep - k * 0.035; g.fillStyle = `rgba(255,106,43,${0.16 * (1 - k / 24)})`;
+      g.beginPath(); g.moveTo(c, c); g.arc(c, c, R, a0 - 0.035, a0); g.closePath(); g.fill();
+    }
+    g.strokeStyle = 'rgba(255,140,80,.85)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(c, c); g.lineTo(c + Math.cos(LAB.sweep) * R, c + Math.sin(LAB.sweep) * R); g.stroke();
+  }
+  // blips flare as the beam passes
+  for (const b of LAB.blips) {
+    const a = ((b.ang % 6.2832) + 6.2832) % 6.2832, passed = prev <= LAB.sweep ? a > prev && a <= LAB.sweep : a > prev || a <= LAB.sweep;
+    if (passed) b.flare = 1; b.flare = Math.max(0, b.flare - dt * 0.7);
+    const x = c + Math.cos(b.ang) * R * b.rr, y = c + Math.sin(b.ang) * R * b.rr, col = b.p.color || '#FF6A2B';
+    const on = RM ? 1 : b.flare, hot = b.heat * (0.45 + 0.55 * on), t = performance.now() / 1000;
+    g.strokeStyle = col; g.globalAlpha = 0.6 * hot * (1 - (t * b.heat % 1)); g.lineWidth = 1.5;
+    g.beginPath(); g.arc(x, y, 6 + (t * b.heat % 1) * 16 * b.heat, 0, 6.29); g.stroke();
+    g.globalAlpha = 0.35 + 0.65 * hot; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 14 * hot;
+    g.beginPath(); g.arc(x, y, 5 + (LAB.hi === b.p.id ? 2 : 0), 0, 6.29); g.fill(); g.shadowBlur = 0;
+    g.globalAlpha = 0.5 + 0.5 * hot; g.fillStyle = '#EDF3EA'; g.font = `700 ${Math.max(11, w / 30)}px Oxanium, sans-serif`;
+    g.textAlign = x > c ? 'right' : 'left'; g.fillText(b.p.title, x + (x > c ? -12 : 12), y + 4); g.globalAlpha = 1;
+  }
+}
+$('radar').addEventListener('click', (e) => { // tap a blip to jump to its panel
+  const cv = $('radar'), r = cv.getBoundingClientRect(), w = r.width, c = w / 2, R = w / 2 - 6;
+  let best = null, bd = 1e9;
+  for (const b of LAB.blips) { const x = c + Math.cos(b.ang) * R * b.rr, y = c + Math.sin(b.ang) * R * b.rr, dd = Math.hypot(e.clientX - r.left - x, e.clientY - r.top - y); if (dd < bd) { bd = dd; best = b; } }
+  if (best && bd < 44) focusProject(best.p.id);
+});
+function focusProject(id) {
+  LAB.hi = id; document.querySelectorAll('.mp.hi').forEach((m) => m.classList.remove('hi'));
+  const m = document.getElementById('mp-' + id); if (!m) return;
+  m.classList.add('hi'); m.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  setTimeout(() => m.classList.remove('hi'), 2400);
+}
+let VIEW = 'games';
+function setView(v, push) {
+  if (v === VIEW) return; VIEW = v;
+  document.body.classList.toggle('lab', v === 'lab');
+  $('vGames').setAttribute('aria-pressed', v === 'games'); $('vLab').setAttribute('aria-pressed', v === 'lab');
+  if (v === 'lab') { closeAll(); if (!LAB.loaded) loadLab(); else drawLab(); if (push !== false) history.replaceState(null, '', '#lab'); $('lab').scrollTop = 0; }
+  else { if (location.hash === '#lab') history.replaceState(null, '', location.pathname + location.search); bump(); }
+}
+$('vGames').addEventListener('click', () => setView('games'));
+$('vLab').addEventListener('click', () => setView('lab'));
+setInterval(() => { if (VIEW === 'lab' && !document.hidden) loadLab(); }, 300000);
 
 // ---------- share ----------
 async function share(id) {
@@ -633,7 +832,7 @@ function splash(done) {
   let last = performance.now(), started = false;
   const loop = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (started && !document.hidden) frame(dt);
+    if (started && !document.hidden) { if (VIEW === 'lab') { radarFrame(dt); pollPad(dt); } else frame(dt); }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
@@ -643,6 +842,7 @@ function splash(done) {
     if (!RM) { turn(-2.4, 0.5); M.wy = 3.2; M.wx = -0.4; M.idle = 1.2; }
     setTimeout(() => { if (!M.drag && !M.target && !M.open && !M.dragged) spinTo(CARDS[0]); }, RM ? 0 : 1500); // land on the newest game
     const h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'lab') { M.asm = 1; M.asmT = 2; setView('lab', false); return; }
     const c = h && CARDS.find((x) => x.it.id === h);
     if (c) { M.asm = 1; M.asmT = 2; Rot = [1, 0, 0, 0, 1, 0, 0, 0, 1]; spinTo(c); openDetail(c.it); }
   });

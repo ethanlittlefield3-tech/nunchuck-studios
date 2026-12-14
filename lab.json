@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "id": "arlo-kitty-heist",
+      "title": "ARLO’S KITTY HEIST",
+      "repo": "ethanlittlefield3-tech/arlo-kitty-heist",
+      "url": "https://ethanlittlefield3-tech.github.io/arlo-kitty-heist/",
+      "color": "#FF8A2A",
+      "stage": "prototype",
+      "status": "building",
+      "next": [
+        "First heist: the Suburb House, the owner and the Roomba",
+        "Nine shared lives and ghost cats",
+        "The pink cuddle room hideout"
+      ],
+      "updates": [
+        { "t": "2026-12-14T05:49:53Z", "m": "Phase 1, Kitchen Chaos: up to 7 cats knock 27 things off the counters" }
+      ]
+    },
+    {
       "id": "scrapwar",
       "title": "SCRAPWAR",
       "repo": "ethanlittlefield3-tech/scrapwar",

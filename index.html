@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nunchuck Studios · Games</title>
+<meta name="claude:search" content="A game hub for Nunchuck Studios: a dark, futuristic page where every playable game sits on a spinning 3D globe of cards. Drag, swipe, scroll or use a controller to spin it, then open a game to see players, devices and a Play button. Also has a card to suggest a new game.">
+<meta name="description" content="Every playable Nunchuck Studios game in one place. Pick one and play with your friends.">
+<meta name="theme-color" content="#0E1512">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nunchuck Studios · Games">
+<meta property="og:description" content="Every playable Nunchuck Studios game in one place. Pick one and play with your friends.">
+<meta property="og:url" content="https://ethanlittlefield3-tech.github.io/nunchuck-studios/">
+<meta property="og:image" content="https://ethanlittlefield3-tech.github.io/nunchuck-studios/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Oxanium:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1512;--bg2:#070B09;--ink:#EDF3EA;--dim:#A0B0A6;--mute:#5E6E64;
+  --ember:#FF6A2B;--live:#9BFF5A;--beta:#FF6A2B;--dev:#FFC23D;
+  --line:#2A3A31;--glass:#0E1512d9;
+  --cw:clamp(168px,44vw,236px);
+  --disp:Oxanium,"Chakra Petch",system-ui,sans-serif;
+  --body:"Chakra Petch",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg2);color:var(--ink);font:16px/1.4 var(--body);-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- backdrop ---------- */
+#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 42%,#13201A 0%,var(--bg) 38%,var(--bg2) 100%)}
+#wire{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5;
+  background:repeating-linear-gradient(0deg,#0000 0 3px,#0000000f 3px 4px),radial-gradient(120% 100% at 50% 45%,#0000 55%,#000a 100%)}
+
+/* ---------- globe ---------- */
+#stage{position:fixed;inset:0;z-index:2;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage.drag{cursor:grabbing}
+.card{position:absolute;left:0;top:0;width:var(--cw);text-align:left;will-change:transform,opacity;transform-origin:50% 50%;
+  background:linear-gradient(180deg,#16241D,#0C1310);border:1px solid #2E4237;border-radius:10px;padding:0;color:var(--ink);
+  box-shadow:0 18px 40px #000a;overflow:visible}
+.card.far{pointer-events:none}
+.card .cv{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:9px 9px 0 0;background:#0A100D}
+.card .cv img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 14s ease-in-out infinite alternate}
+.card .cv img{-webkit-mask-image:linear-gradient(180deg,#000 60%,#0006 100%);mask-image:linear-gradient(180deg,#000 60%,#0006 100%)}
+.sweep{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,#0000,#FF6A2B22 70%,#FF6A2B66 100%);transform:translateY(-110%);animation:sw 3.6s linear infinite;z-index:1;pointer-events:none}
+@keyframes kb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.16) translate(-3%,-2%)}}
+@keyframes sw{to{transform:translateY(360%)}}
+.tag{position:absolute;top:8px;left:8px;z-index:2;font:700 10.5px/1 var(--disp);letter-spacing:.16em;padding:5px 7px 4px;border-radius:3px;background:#0E1512e6;border:1px solid currentColor}
+.tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;animation:blink 1.4s steps(2) infinite}
+.tag.live{color:var(--live)}.tag.beta{color:var(--beta)}.tag.dev{color:var(--dev)}.tag.idea{color:var(--ink)}
+@keyframes blink{50%{opacity:.25}}
+.card .meta{padding:9px 11px 11px}
+.card b{display:block;font:800 clamp(17px,4.6vw,21px)/1.05 var(--disp);letter-spacing:.04em}
+.card small{display:block;color:var(--dim);font-size:12.5px;line-height:1.3;margin-top:4px;min-height:2.6em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font:600 12px/1 var(--body);color:var(--dim)}
+.pl{display:flex;align-items:center;gap:5px;color:var(--ink)}
+.dv{display:flex;gap:6px}
+.ic{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dv .yes{color:var(--ink)}.dv .soon{color:var(--mute);position:relative}
+.dv .soon::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--dev)}
+/* scan corners */
+.sc{position:absolute;inset:-7px;pointer-events:none;opacity:0;transition:opacity .25s}
+.sc i{position:absolute;width:16px;height:16px;border:2.5px solid var(--ember)}
+.sc i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.sc i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:6px}
+.sc i:nth-child(3){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.sc i:nth-child(4){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:6px}
+.card.on{border-color:#FF6A2B88;box-shadow:0 0 0 1px #FF6A2B44,0 0 38px #FF6A2B33,0 18px 40px #000a}
+.card.on .sc{opacity:1;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.025)}}
+.card:not(.on) .sweep{animation:none;opacity:0}
+/* suggest card art */
+.ideaart{position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 50%,#1C2C23,#0A100D)}
+.ideaart svg{position:absolute;left:50%;top:50%;height:66%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+.ideaart .ring{transform-origin:50px 50px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- header / footer ---------- */
+#top{position:fixed;z-index:6;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) 0 calc(env(safe-area-inset-left) + 16px);pointer-events:none}
+#top > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px/1.1 var(--disp);letter-spacing:.18em;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand em{display:block;font-style:normal;color:var(--ember);font-size:10px;letter-spacing:.42em;margin-top:3px}
+.tools{display:flex;gap:8px}
+.tb{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#0E1512b3;display:flex;align-items:center;gap:7px;font:600 13px/1 var(--body);letter-spacing:.06em;color:var(--ink);backdrop-filter:blur(6px)}
+.tb:hover{border-color:var(--ember)}
+.tb .ic{width:16px;height:16px}
+#now{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 14px);text-align:center;pointer-events:none;
+  background:linear-gradient(0deg,#070B09f0 30%,#0000)}
+#now .k{font:700 11px/1 var(--disp);letter-spacing:.36em;color:var(--ember);padding-top:26px}
+#now .t{font:800 clamp(26px,7vw,44px)/1.05 var(--disp);letter-spacing:.06em;margin-top:6px;min-height:1.05em}
+#now .t.gl{animation:gl .38s steps(5)}
+@keyframes gl{0%{opacity:0;transform:translateX(-6px);clip-path:inset(0 0 60% 0)}40%{opacity:1;transform:translateX(4px);clip-path:inset(40% 0 0 0)}70%{transform:translateX(-2px);clip-path:inset(0 0 20% 0)}100%{transform:none;clip-path:inset(0)}}
+#hint{margin-top:8px;font:500 13px/1.3 var(--body);color:var(--dim);letter-spacing:.04em}
+#hint kbd{font:700 11px/1 var(--body);display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:1px solid #fff5;background:#22302A;color:var(--ink);margin:0 3px;vertical-align:1px}
+
+/* ---------- detail ---------- */
+#detail,#list{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;padding-top:calc(env(safe-area-inset-top) + 16px);padding-bottom:calc(env(safe-area-inset-bottom) + 16px);
+  background:#050806c4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+#detail.open,#list.open{opacity:1;pointer-events:auto}
+.panel{position:relative;width:min(760px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#14211B,#0B120E);
+  border:1px solid #33483C;border-radius:14px;box-shadow:0 30px 80px #000c,0 0 60px #FF6A2B1f;transform:translateY(24px) scale(.94);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+#detail.open .panel,#list.open .panel{transform:none;opacity:1}
+.panel .sc{opacity:1;inset:-8px}
+.panel .hero{position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:13px 13px 0 0;background:#0A100D}
+.panel .hero img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate}
+.panel .hero{-webkit-mask-image:linear-gradient(180deg,#000 50%,#0000 100%);mask-image:linear-gradient(180deg,#000 50%,#0000 100%)}
+.panel .hero .sweep{animation-duration:4.4s}
+.panel .hero .tag{top:14px;left:14px;font-size:12px;padding:7px 9px 6px}
+.panel .hero .ideaart svg{height:58%}
+#detail.open .hero{animation:reveal .6s cubic-bezier(.3,.9,.3,1)}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.body{padding:4px 22px 22px;margin-top:-34px;position:relative;z-index:1}
+.body h2{margin:0;font:800 clamp(32px,8vw,54px)/1 var(--disp);letter-spacing:.05em;text-shadow:0 4px 24px #000}
+#detail.open .body h2{animation:gl .5s .1s steps(6) both}
+.body .tl{color:var(--ember);font:600 15px/1.35 var(--body);margin-top:6px;letter-spacing:.02em}
+.body p{color:#CFDAD2;margin:12px 0 0;font-size:15.5px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#0A100Dcc}
+.stat > span{display:block;font:700 10.5px/1 var(--disp);letter-spacing:.24em;color:var(--mute)}
+.stat div{margin-top:7px;font:700 15px/1.2 var(--disp);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stat .dev{display:inline-flex;align-items:center;gap:5px;font:600 13px/1 var(--body)}
+.stat .dev.soon{color:var(--mute)}.stat .dev.soon i{font-style:normal;color:var(--dev);font-size:11px}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.play{flex:1 1 220px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:9px;background:var(--ember);color:#160A04;
+  font:800 19px/1 var(--disp);letter-spacing:.14em;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 0 30px #FF6A2B55}
+.play::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,#fff0,#fff6,#fff0);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{60%,100%{left:120%}}
+.play:hover{filter:brightness(1.08)}
+.play svg{width:20px;height:20px;fill:currentColor}
+.ghost{flex:0 0 auto;min-height:54px;padding:0 18px;border-radius:9px;border:1px solid var(--line);background:#0A100D;display:flex;align-items:center;gap:8px;font:600 14px/1 var(--body);letter-spacing:.06em}
+.ghost:hover{border-color:var(--ember)}
+.x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;background:#0E1512d9;border:1px solid var(--line);display:grid;place-items:center}
+.x:hover{border-color:var(--ember)}
+.x svg{width:16px;height:16px;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.form{display:grid;gap:10px;margin-top:16px}
+.form label{font:700 10.5px/1 var(--disp);letter-spacing:.24em;color:var(--mute)}
+.form input,.form textarea{width:100%;font:500 16px/1.4 var(--body);color:var(--ink);background:#0A100D;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-top:6px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--ember)}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px}
+#toast{position:fixed;z-index:12;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);opacity:0;transition:.25s;background:#0E1512f0;border:1px solid var(--ember);border-radius:8px;padding:9px 14px;font-size:14px;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- all games list ---------- */
+#list .panel{width:min(520px,100%)}
+#list .body{margin-top:0;padding-top:22px}
+#list h2{font-size:28px}
+.li{display:flex;gap:12px;align-items:center;width:100%;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#0A100D;text-align:left}
+.li:hover{border-color:var(--ember)}
+.li .th{width:78px;aspect-ratio:16/10;border-radius:5px;overflow:hidden;flex:none;position:relative;background:#0A100D}
+.li .th img{width:100%;height:100%;object-fit:cover}
+.li .th .ideaart svg{height:80%}
+.li b{font:800 17px/1.1 var(--disp);letter-spacing:.05em;display:block}
+.li small{color:var(--dim);font-size:13px}
+
+/* ---------- studio splash (same as SCRAPWAR) ---------- */
+#splash{position:fixed;inset:0;z-index:20;background:#0E1512;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:Oxanium,"Chakra Petch",system-ui,sans-serif;font-weight:700;color:#EDF3EA;transition:opacity .7s;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash .nsi{width:min(130px,26vw);height:auto}
+#splash .nsc path{stroke-dasharray:40;stroke-dashoffset:40;animation:nsd .5s .15s ease-out forwards}
+#splash .nsr line{stroke-dasharray:30;stroke-dashoffset:30;animation:nsd .4s .55s ease-out forwards}
+#splash .nsa{opacity:0;animation:nsf .35s .95s forwards}
+#splash .nsn{font-size:clamp(30px,6vw,52px);letter-spacing:.06em;line-height:1;opacity:0;transform:translateY(8px);animation:nsu .5s 1s forwards}
+#splash .nss{display:flex;align-items:center;gap:14px;color:#FF6A2B;font-size:clamp(14px,2.2vw,20px);letter-spacing:.5em;opacity:0;animation:nsf .5s 1.25s forwards}
+#splash .nss i{width:48px;height:3px;background:#FF6A2B}
+#splash .nsp{font-family:"Chakra Petch",system-ui;font-weight:500;font-size:15px;color:#A0B0A6;letter-spacing:.2em;opacity:0;animation:nsf .5s 1.6s forwards}
+@keyframes nsd{to{stroke-dashoffset:0}}@keyframes nsf{to{opacity:1}}@keyframes nsu{to{opacity:1;transform:none}}
+/* header logo replays the draw-in when the hub appears */
+#top{opacity:0;transform:translateY(-10px);transition:opacity .6s .2s,transform .6s .2s}
+body.ready #top{opacity:1;transform:none}
+#now{opacity:0;transition:opacity .6s .5s}
+body.ready #now{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  #splash *{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+}
+@media (max-width:520px){
+  .tb .lbl{display:none}
+  .tb{width:38px;justify-content:center;padding:0}
+  #detail,#list{place-items:end center;padding-left:10px;padding-right:10px}
+  .body{padding:4px 16px 18px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-controller" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 4.3a2.2 2.2 0 0 1-3.9 1.2L15 15.5H9l-1.7 2.2a2.2 2.2 0 0 1-3.9-1.2L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.2" r=".6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-players" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="logo" viewBox="0 0 100 100"><g fill="none" stroke="#EDF3EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30V18Q8 8 18 8H30"/><path d="M70 8H82Q92 8 92 18V30"/><path d="M92 70V82Q92 92 82 92H70"/><path d="M30 92H18Q8 92 8 82V70"/></g><g stroke="#EDF3EA" stroke-width="8" stroke-linecap="round"><line x1="38" y1="46" x2="38" y2="70"/><line x1="62" y1="46" x2="62" y2="70"/></g><path d="M38 46A12 12 0 0 1 62 46" stroke="#FF6A2B" stroke-width="4" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+
+<div id="splash" aria-label="Nunchuck Studios presents"><svg viewBox="0 0 100 100" class="nsi" role="img" aria-label="Nunchuck Studios"><g fill="none" stroke="#EDF3EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="nsc"><path d="M8 30V18Q8 8 18 8H30"/><path d="M70 8H82Q92 8 92 18V30"/><path d="M92 70V82Q92 92 82 92H70"/><path d="M30 92H18Q8 92 8 82V70"/></g><g stroke="#EDF3EA" stroke-width="8" stroke-linecap="round" class="nsr"><line x1="38" y1="46" x2="38" y2="70"/><line x1="62" y1="46" x2="62" y2="70"/></g><path class="nsa" d="M38 46A12 12 0 0 1 62 46" stroke="#FF6A2B" stroke-width="4" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/></svg><div class="nsn">NUNCHUCK</div><div class="nss"><i></i><span>STUDIOS</span><i></i></div><div class="nsp">games</div></div>
+
+<div id="bg"></div>
+<canvas id="wire" aria-hidden="true"></canvas>
+<main id="stage" aria-label="Games. Drag or scroll to spin the globe, then pick a game."></main>
+<div id="fx"></div>
+
+<header id="top">
+  <a class="brand" href="./" aria-label="Nunchuck Studios home"><svg aria-hidden="true"><use href="#logo"/></svg><span>NUNCHUCK<em>STUDIOS</em></span></a>
+  <div class="tools">
+    <button class="tb" id="bList" aria-label="All games"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">All games</span></button>
+    <button class="tb" id="bShare" aria-label="Share this page"><svg class="ic"><use href="#i-share"/></svg><span class="lbl">Share</span></button>
+  </div>
+</header>
+
+<footer id="now" aria-live="polite">
+  <div class="k" id="nowK">NOW SELECTED</div>
+  <div class="t" id="nowT">&nbsp;</div>
+  <div id="hint"></div>
+</footer>
+
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="panel" id="dPanel"></div></div>
+<div id="list" role="dialog" aria-modal="true" aria-label="All games" ></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+// games.json is the list. This copy is only used when the page is opened as a local file.
+const FALLBACK = {"games":[{"id":"scrapwar","title":"SCRAPWAR","tagline":"Junkyard mech co-op. Survive the waves, steal their parts.","about":"Pilot a junkyard mech with your crew.","url":"https://ethanlittlefield3-tech.github.io/scrapwar/","cover":"assets/scrapwar.jpg","accent":"#FFB21A","status":"beta","players":"1-6","devices":{"pc":"yes","controller":"yes","phone":"soon"}}],"suggest":{"repo":"ethanlittlefield3-tech/nunchuck-studios"}};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const QS = new URLSearchParams(location.search);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATUS = { live: 'LIVE', beta: 'BETA', dev: 'IN DEVELOPMENT', idea: 'YOUR IDEA' };
+const DEV = { pc: 'PC', controller: 'Controller', phone: 'Phone' };
+let ITEMS = [], CARDS = [], SUGGEST_REPO = '';
+
+// ---------- data ----------
+async function load() {
+  let data = FALLBACK;
+  try { const r = await fetch('games.json', { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (e) { }
+  const games = (data.games || []).filter((g) => g && g.id && g.title && g.url && g.hidden !== true);
+  SUGGEST_REPO = (data.suggest && data.suggest.repo) || FALLBACK.suggest.repo;
+  ITEMS = games.map((g) => ({ ...g, kind: 'game', status: STATUS[g.status] ? g.status : 'live' }));
+  ITEMS.push({ id: 'suggest', kind: 'suggest', title: 'Suggest a game', tagline: 'Got an idea for the next one? Pitch it to the studio.', status: 'idea' });
+}
+
+// ---------- markup ----------
+const ideaArt = () => `<div class="ideaart"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="ring"><circle cx="50" cy="50" r="44" fill="none" stroke="#FF6A2B" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/></g><g fill="none" stroke="#EDF3EA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34V28Q22 22 28 22H34"/><path d="M66 22H72Q78 22 78 28V34"/><path d="M78 66V72Q78 78 72 78H66"/><path d="M34 78H28Q22 78 22 72V66"/></g><path d="M50 36v28M36 50h28" stroke="#FF6A2B" stroke-width="7" stroke-linecap="round"/></svg></div>`;
+const cover = (it) => it.kind === 'suggest' ? ideaArt() : `<img src="${esc(it.cover)}" alt="" loading="eager" decoding="async" draggable="false">`;
+const devIcons = (d) => Object.keys(DEV).filter((k) => d && d[k]).map((k) => `<svg class="ic ${d[k] === 'yes' ? 'yes' : 'soon'}" role="img" aria-label="${DEV[k]}${d[k] === 'yes' ? '' : ' coming soon'}"><use href="#i-${k}"/></svg>`).join('');
+const players = (p) => p ? `<span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-players"/></svg>${esc(p)}</span>` : '<span></span>';
+const label = (it) => it.kind === 'suggest' ? 'Suggest a game' : `${it.title}, ${STATUS[it.status]}${it.players ? ', ' + it.players.replace('-', ' to ') + ' players' : ''}`;
+
+function cardHTML(it) {
+  return `<span class="sc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <div class="cv"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span>${cover(it)}</div>
+  <div class="meta"><b>${esc(it.title)}</b><small>${esc(it.tagline)}</small>
+  <div class="row">${it.kind === 'suggest' ? '<span class="pl">Open to everyone</span>' : players(it.players)}<span class="dv">${devIcons(it.devices)}</span></div></div>`;
+}
+
+// ---------- globe math ----------
+// Rot is a 3x3 rotation (row-major). Screen axes: x right, y down, z toward the viewer.
+let Rot = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+function rotAxis(ax, ay, az, a) {
+  const l = Math.hypot(ax, ay, az) || 1; ax /= l; ay /= l; az /= l;
+  const c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+  return [t * ax * ax + c, t * ax * ay - s * az, t * ax * az + s * ay,
+    t * ax * ay + s * az, t * ay * ay + c, t * ay * az - s * ax,
+    t * ax * az - s * ay, t * ay * az + s * ax, t * az * az + c];
+}
+function mul(a, b) {
+  const r = new Array(9);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
+  return r;
+}
+function ortho(m) { // keep Rot a clean rotation after many small steps
+  let [ax, ay, az] = [m[0], m[3], m[6]]; let l = Math.hypot(ax, ay, az); ax /= l; ay /= l; az /= l;
+  let [bx, by, bz] = [m[1], m[4], m[7]]; const d = ax * bx + ay * by + az * bz; bx -= d * ax; by -= d * ay; bz -= d * az; l = Math.hypot(bx, by, bz); bx /= l; by /= l; bz /= l;
+  const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+  return [ax, bx, cx, ay, by, cy, az, bz, cz];
+}
+const apply = (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2] * p[2], m[3] * p[0] + m[4] * p[1] + m[5] * p[2], m[6] * p[0] + m[7] * p[1] + m[8] * p[2]];
+function turn(yaw, pitch) { // yaw: positive moves the front to the right; pitch: positive moves it down
+  if (yaw) Rot = mul(rotAxis(0, 1, 0, yaw), Rot);
+  if (pitch) Rot = mul(rotAxis(1, 0, 0, -pitch), Rot);
+}
+function fib(n) { // n points spread evenly over a sphere
+  const pts = [], g = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) { const y = 1 - (i + 0.5) / n * 2, r = Math.sqrt(1 - y * y), a = i * g; pts.push([Math.cos(a) * r, y * 0.92, Math.sin(a) * r]); }
+  return pts.map((p) => { const l = Math.hypot(...p); return p.map((v) => v / l); });
+}
+
+// ---------- view ----------
+const V = { w: 0, h: 0, cx: 0, cy: 0, R: 300, P: 1000, cw: 220, ch: 300, dpr: 1 };
+function measure() {
+  V.w = innerWidth; V.h = innerHeight;
+  V.cw = CARDS[0] ? CARDS[0].el.offsetWidth : 220; V.ch = CARDS[0] ? CARDS[0].el.offsetHeight : 300;
+  const k = CARDS.length || 6;
+  V.R = Math.max(V.cw * 1.32, V.cw * Math.sqrt(k) * 0.5);
+  V.R = Math.min(V.R, Math.max(V.w, V.h) * 0.62);
+  V.P = V.R * 3.4;
+  V.cx = V.w / 2; V.cy = V.h * (V.h > V.w ? 0.45 : 0.47);
+  V.dpr = Math.min(devicePixelRatio || 1, 2);
+  const c = $('wire'); c.width = Math.round(V.w * V.dpr); c.height = Math.round(V.h * V.dpr);
+}
+const proj = (q, rad) => { const z = q[2] * rad, s = V.P / (V.P + V.R - z); return [V.cx + q[0] * rad * s, V.cy + q[1] * rad * s, s]; };
+
+function build() {
+  const stage = $('stage'); stage.innerHTML = '';
+  const n = ITEMS.length, k = Math.max(n, n <= 2 ? 6 : n <= 4 ? 8 : n);
+  const pts = fib(k);
+  CARDS = pts.map((p, i) => {
+    const it = ITEMS[i % n], dup = i >= n;
+    const el = document.createElement('button');
+    el.className = 'card'; el.innerHTML = cardHTML(it); el.dataset.i = i;
+    el.setAttribute('aria-label', label(it));
+    if (dup) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); }
+    stage.appendChild(el);
+    return { el, it, p, q: p, s: 1, z: 0, on: false, far: false };
+  });
+}
+
+// ---------- motion ----------
+const M = { wy: 0, wx: 0, idle: 0, drag: null, dragged: false, target: null, after: null, t: 0, asm: RM ? 1 : 0, asmT: 0, focus: null, pad: false, open: false };
+const AUTO = RM ? 0 : 0.16;
+
+function frame(dt) {
+  M.t += dt;
+  if (!M.asm || M.asm < 1) { M.asmT += dt; M.asm = Math.min(1, M.asmT / 1.3); }
+  // where the globe wants to turn
+  if (M.target) {
+    const c = M.target, q = apply(Rot, c.p);
+    const ang = Math.acos(Math.max(-1, Math.min(1, q[2])));
+    if (ang < 0.004) { M.target = null; const f = M.after; M.after = null; if (f) f(c); }
+    else {
+      let ax = q[1], ay = -q[0]; // q x (0,0,1)
+      if (Math.hypot(ax, ay) < 1e-5) { ax = 0; ay = 1; }
+      Rot = mul(rotAxis(ax, ay, 0, Math.min(ang, Math.max(ang * (1 - Math.exp(-dt * 7)), dt * 0.25))), Rot);
+    }
+    M.wx = M.wy = 0;
+  } else if (!M.drag) {
+    M.idle += dt;
+    const ease = 1 - Math.exp(-dt * (M.idle > 2.5 ? 0.9 : 2.2));
+    const ty = M.idle > 2.5 && !M.open ? AUTO : 0, tx = M.idle > 2.5 && !M.open ? Math.sin(M.t * 0.21) * AUTO * 0.35 : 0;
+    M.wy += (ty - M.wy) * ease; M.wx += (tx - M.wx) * ease;
+    turn(M.wy * dt, M.wx * dt);
+  }
+  pollPad(dt);
+  if ((M.t * 60 | 0) % 120 === 0) Rot = ortho(Rot);
+  render();
+}
+
+function render() {
+  const a = RM ? 1 : easeOutBack(M.asm), rad = V.R * a;
+  let best = null;
+  for (const c of CARDS) {
+    const q = apply(Rot, c.p); c.q = q;
+    const [x, y, s] = proj(q, rad);
+    const vis = Math.max(0, Math.min(1, (q[2] + 0.45) / 0.75));
+    const op = (0.1 + 0.9 * vis) * Math.min(1, M.asm * 1.6);
+    const sc = s * (0.72 + 0.28 * vis) * (0.4 + 0.6 * a);
+    const ry = Math.asin(Math.max(-1, Math.min(1, q[0]))) * 38, rx = -Math.asin(Math.max(-1, Math.min(1, q[1]))) * 30;
+    c.el.style.transform = `translate3d(${(x - V.cw / 2).toFixed(1)}px,${(y - V.ch / 2).toFixed(1)}px,0) scale(${sc.toFixed(3)}) perspective(900px) rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg)`;
+    c.el.style.opacity = op.toFixed(3);
+    c.el.style.zIndex = String(Math.round(q[2] * 100) + 200);
+    const far = q[2] < 0.05;
+    if (far !== c.far) { c.far = far; c.el.classList.toggle('far', far); }
+    if (!best || q[2] > best.q[2]) best = c;
+  }
+  if (M.target) best = M.target;
+  else if (best && M.focus && best !== M.focus && best.q[2] < M.focus.q[2] + 0.04) best = M.focus; // a little stickiness, so the name doesn't flicker
+  if (best && best !== M.focus && M.asm > 0.6) setFocus(best);
+  drawWire(rad, a);
+}
+const easeOutBack = (t) => { const c1 = 1.3, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+function setFocus(c) {
+  if (M.focus) M.focus.el.classList.remove('on');
+  M.focus = c; c.el.classList.add('on');
+  const t = $('nowT'); t.textContent = c.it.title; t.classList.remove('gl'); void t.offsetWidth; t.classList.add('gl');
+  $('nowK').textContent = c.it.kind === 'suggest' ? 'GOT AN IDEA?' : STATUS[c.it.status] + (c.it.players ? ' · ' + c.it.players + ' PLAYERS' : '');
+}
+
+// ---------- the wireframe globe and dust ----------
+const DUST = Array.from({ length: 70 }, () => [Math.random(), Math.random(), Math.random() * 0.8 + 0.2, Math.random() * 6.28]);
+const SPARKS = Array.from({ length: 6 }, (_, i) => ({ lat: (Math.random() - 0.5) * 2.4, lon: Math.random() * 6.28, sp: 0.35 + Math.random() * 0.5, merid: i % 2 === 0 }));
+function drawWire(rad, a) {
+  const cv = $('wire'), g = cv.getContext('2d'), d = V.dpr;
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, V.w, V.h);
+  // drifting dust
+  for (const p of DUST) {
+    const x = (p[0] * V.w + Math.sin(M.t * 0.05 + p[3]) * 20) % V.w, y = (p[1] * V.h - M.t * 6 * p[2] + V.h * 10) % V.h;
+    g.fillStyle = `rgba(160,176,166,${0.12 * p[2]})`; g.fillRect(x, y, 1.6 * p[2], 1.6 * p[2]);
+  }
+  if (rad < 2) return;
+  // outer halo
+  const [hx, hy, hs] = proj([0, 0, 0], rad);
+  const hr = rad * hs * 1.06;
+  const grd = g.createRadialGradient(hx, hy, hr * 0.7, hx, hy, hr * 1.25);
+  grd.addColorStop(0, 'rgba(255,106,43,0)'); grd.addColorStop(0.55, `rgba(255,106,43,${0.08 * a})`); grd.addColorStop(1, 'rgba(255,106,43,0)');
+  g.fillStyle = grd; g.beginPath(); g.arc(hx, hy, hr * 1.25, 0, 6.29); g.fill();
+  g.lineWidth = 1;
+  const seg = 40;
+  const line = (fn) => { // a ring on the sphere, drawn brighter in front
+    let prev = null;
+    for (let i = 0; i <= seg; i++) {
+      const q = apply(Rot, fn(i / seg * Math.PI * 2)), pt = proj(q, rad);
+      if (prev) { const z = (q[2] + prev[3]) / 2; g.strokeStyle = z > 0 ? `rgba(237,243,234,${(0.05 + 0.13 * z) * a})` : `rgba(160,176,166,${0.035 * a})`; g.beginPath(); g.moveTo(prev[0], prev[1]); g.lineTo(pt[0], pt[1]); g.stroke(); }
+      prev = [pt[0], pt[1], 0, q[2]];
+    }
+  };
+  for (let m = 0; m < 10; m++) { const lon = m / 10 * Math.PI; line((t) => [Math.cos(lon) * Math.sin(t), Math.cos(t), Math.sin(lon) * Math.sin(t)]); }
+  for (let l = 1; l < 6; l++) { const lat = -Math.PI / 2 + l / 6 * Math.PI, y = Math.sin(lat), r = Math.cos(lat); line((t) => [Math.cos(t) * r, y, Math.sin(t) * r]); }
+  // ember sparks running along the lines
+  for (const s of SPARKS) {
+    const t = M.t * s.sp;
+    const tail = 7;
+    for (let k = 0; k < tail; k++) {
+      const u = t - k * 0.04;
+      const p = s.merid ? [Math.cos(s.lon) * Math.sin(u), Math.cos(u), Math.sin(s.lon) * Math.sin(u)] : [Math.cos(u + s.lon) * Math.cos(s.lat), Math.sin(s.lat), Math.sin(u + s.lon) * Math.cos(s.lat)];
+      const q = apply(Rot, p); if (q[2] < -0.1) continue;
+      const pt = proj(q, rad), al = (1 - k / tail) * (0.35 + 0.65 * Math.max(0, q[2])) * a;
+      g.fillStyle = `rgba(255,${120 + k * 10},60,${al})`; g.beginPath(); g.arc(pt[0], pt[1], (2.6 - k * 0.3) * pt[2], 0, 6.29); g.fill();
+    }
+  }
+  // nodes where the cards sit
+  for (const c of CARDS) {
+    if (c.q[2] > -0.05) continue;
+    const pt = proj(c.q, rad); g.fillStyle = `rgba(255,106,43,${0.25 * a})`; g.beginPath(); g.arc(pt[0], pt[1], 2.5, 0, 6.29); g.fill();
+  }
+}
+
+// ---------- input ----------
+function bump() { M.idle = 0; }
+function spinTo(c, then) { M.target = c; M.after = then || null; bump(); }
+function pick(c) { // tap or A on a card
+  if (!c) return;
+  const ang = Math.acos(Math.max(-1, Math.min(1, c.q[2])));
+  if (ang < 0.25) openDetail(c.it); else spinTo(c, (cc) => openDetail(cc.it));
+}
+function nudge(dx, dy) { // arrows and the d-pad hop to the next card that way
+  const f = M.focus; if (!f) return;
+  let best = null, bs = 1e9;
+  for (const c of CARDS) {
+    if (c === f) continue;
+    const q = c.q, l = Math.hypot(q[0], q[1]); if (l < 1e-4) continue;
+    const dot = (q[0] * dx + q[1] * dy) / l; if (dot < 0.35) continue;
+    const ang = Math.acos(Math.max(-1, Math.min(1, q[2]))); const sc = ang / (0.4 + dot);
+    if (sc < bs) { bs = sc; best = c; }
+  }
+  if (best) spinTo(best); else { M.wy += dx * 1.2; M.wx += dy * 1.2; bump(); }
+}
+
+const stage = $('stage');
+stage.addEventListener('pointerdown', (e) => {
+  if (M.open) return;
+  e.preventDefault(); // keep focus off the card buttons, so Enter opens the one in front
+  M.drag = { x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0, sx: e.clientX, sy: e.clientY, id: e.pointerId, card: e.target.closest('.card') };
+  M.dragged = false; M.target = null; M.wx = M.wy = 0; bump();
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', (e) => {
+  const d = M.drag; if (!d || d.id !== e.pointerId) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y, now = performance.now(), dt = Math.max(1, now - d.t) / 1000;
+  if (!M.dragged && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 7) { M.dragged = true; stage.classList.add('drag'); }
+  if (!M.dragged) return;
+  const k = 1 / V.R;
+  turn(dx * k, dy * k);
+  d.vx = d.vx * 0.5 + (dx * k / dt) * 0.5; d.vy = d.vy * 0.5 + (dy * k / dt) * 0.5;
+  d.x = e.clientX; d.y = e.clientY; d.t = now; bump();
+});
+const end = (e) => {
+  const d = M.drag; if (!d || d.id !== e.pointerId) return;
+  M.drag = null; stage.classList.remove('drag');
+  if (M.dragged) { const age = performance.now() - d.t; if (age < 90) { M.wy = Math.max(-6, Math.min(6, d.vx)); M.wx = Math.max(-6, Math.min(6, d.vy)); } }
+  else if (e.type === 'pointerup' && d.card) { const c = CARDS[+d.card.dataset.i]; pick(c); }
+  bump();
+};
+stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+stage.addEventListener('click', (e) => { // keyboard activation of a focused card
+  if (e.detail !== 0) return; const el = e.target.closest('.card'); if (el) pick(CARDS[+el.dataset.i]);
+});
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault(); if (M.open) return;
+  const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+  let dx = e.deltaX * k, dy = e.deltaY * k; if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+  M.target = null; turn(-dx / V.R * 0.8, -dy / V.R * 0.8);
+  M.wy = -dx / V.R * 4; M.wx = -dy / V.R * 4; bump();
+}, { passive: false });
+addEventListener('keydown', (e) => {
+  const sp = $('splash'); if (sp && !sp.classList.contains('out')) return;
+  if (e.target.matches('input,textarea')) { if (e.key === 'Escape') closeAll(); return; }
+  if (e.key === 'Escape') { closeAll(); return; }
+  if (M.open || $('list').classList.contains('open')) return;
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (dir) { e.preventDefault(); nudge(...dir); setHint('key'); }
+  else if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button,a')) { e.preventDefault(); pick(M.focus); }
+});
+
+// ---------- controller ----------
+const PADP = {};
+function pollPad(dt) {
+  let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) { }
+  const p = pads[0]; if (!p) return;
+  const btn = (i) => !!(p.buttons[i] && p.buttons[i].pressed);
+  const press = (i) => { const now = btn(i), was = PADP[i]; PADP[i] = now; return now && !was; };
+  const dz = (v) => Math.abs(v) < 0.2 ? 0 : (v - Math.sign(v) * 0.2) / 0.8;
+  const lx = dz(p.axes[0] || 0) + dz(p.axes[2] || 0), ly = dz(p.axes[1] || 0) + dz(p.axes[3] || 0);
+  const any = lx || ly || p.buttons.some((b) => b.pressed);
+  if (any && !M.pad) { M.pad = true; setHint('pad'); }
+  if (!M.pad) return;
+  const listOpen = $('list').classList.contains('open');
+  if (press(1)) { closeAll(); return; }
+  if (M.open || listOpen) {
+    if (press(0)) { const a = document.querySelector(M.open ? '#dPanel .play' : '#list .li'); if (a) a.click(); }
+    return;
+  }
+  if (lx || ly) { M.target = null; turn(lx * dt * 2.2, ly * dt * 2.2); M.wx = M.wy = 0; bump(); }
+  if (press(14)) nudge(-1, 0); if (press(15)) nudge(1, 0); if (press(12)) nudge(0, -1); if (press(13)) nudge(0, 1);
+  if (press(0)) pick(M.focus);
+  if (press(3) || press(9)) openList();
+}
+addEventListener('gamepadconnected', () => { M.pad = true; setHint('pad'); });
+
+function setHint(mode) {
+  const h = $('hint');
+  if (mode === 'pad') h.innerHTML = '<kbd>L</kbd> spin &nbsp; <kbd>A</kbd> open &nbsp; <kbd>B</kbd> back &nbsp; <kbd>Y</kbd> all games';
+  else if (mode === 'key') h.innerHTML = '<kbd>←↑↓→</kbd> move &nbsp; <kbd>Enter</kbd> open &nbsp; <kbd>Esc</kbd> back';
+  else if (matchMedia('(pointer:coarse)').matches) h.textContent = 'Swipe any way to spin · tap a game';
+  else h.textContent = 'Drag or scroll any way to spin · click a game';
+}
+
+// ---------- detail panel ----------
+function devStats(d) {
+  return Object.keys(DEV).filter((k) => d && d[k]).map((k) => `<span class="dev ${d[k] === 'yes' ? 'yes' : 'soon'}"><svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>${DEV[k]}${d[k] === 'yes' ? '' : ' <i>SOON</i>'}</span>`).join('');
+}
+const X = '<button class="x" aria-label="Close" data-close><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>';
+const SC = '<span class="sc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+let lastFocus = null;
+function openDetail(it) {
+  lastFocus = document.activeElement;
+  const p = $('dPanel');
+  if (it.kind === 'suggest') {
+    p.innerHTML = `${SC}${X}<div class="hero"><i class="sweep"></i><span class="tag idea">YOUR IDEA</span>${ideaArt()}</div>
+    <div class="body"><h2 id="dTitle">Suggest a game</h2><div class="tl">The next Nunchuck Studios game could be yours.</div>
+    <p>Give it a name and say what makes it fun. Your idea lands on the studio's board, where the crew can read it and vote it up.</p>
+    <form class="form" id="sForm"><label>GAME NAME<input id="sName" maxlength="60" autocomplete="off" placeholder="Something punchy"></label>
+    <label>THE IDEA<textarea id="sIdea" rows="4" maxlength="1500" placeholder="What do you do? Who do you play with? What makes it fun?"></textarea></label>
+    <div class="acts"><button class="play" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6.5 18-3.2-7.3z"/></svg>SEND IDEA</button></div>
+    <div class="note">Sending opens the studio's idea board on GitHub with your idea filled in. You need a free GitHub account to post it.</div></form></div>`;
+    p.querySelector('#sForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('sName').value.trim(), idea = $('sIdea').value.trim();
+      if (!name && !idea) { toast('Give it a name or a few words first'); $('sName').focus(); return; }
+      const u = `https://github.com/${SUGGEST_REPO}/issues/new?labels=idea&title=${encodeURIComponent('Game idea: ' + (name || 'untitled'))}&body=${encodeURIComponent((idea || '') + '\n\n_Sent from the Nunchuck Studios games page._')}`;
+      window.open(u, '_blank', 'noopener');
+    });
+  } else {
+    p.innerHTML = `${SC}${X}<div class="hero"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span><img src="${esc(it.cover)}" alt="${esc(it.title)} screenshot"></div>
+    <div class="body"><h2 id="dTitle">${esc(it.title)}</h2><div class="tl">${esc(it.tagline)}</div>${it.about ? `<p>${esc(it.about)}</p>` : ''}
+    <div class="stats">${it.players ? `<div class="stat"><span>PLAYERS</span><div>${esc(it.players)}</div></div>` : ''}
+    <div class="stat"><span>STATUS</span><div>${STATUS[it.status]}</div></div>
+    <div class="stat" style="grid-column:1/-1"><span>PLAY ON</span><div>${devStats(it.devices)}</div></div></div>
+    <div class="acts"><a class="play" href="${esc(it.url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>PLAY</a>
+    <button class="ghost" data-share="${esc(it.id)}"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button></div></div>`;
+  }
+  M.open = true; $('detail').classList.add('open');
+  if (location.hash !== '#' + it.id) history.replaceState(null, '', '#' + it.id);
+  setTimeout(() => { const f = p.querySelector(it.kind === 'suggest' ? '#sName' : '.play'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); }, 60);
+}
+function closeAll() {
+  const was = M.open || $('list').classList.contains('open');
+  M.open = false; $('detail').classList.remove('open'); $('list').classList.remove('open');
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (was && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  bump();
+}
+$('detail').addEventListener('click', (e) => { if (e.target.id === 'detail' || e.target.closest('[data-close]')) closeAll(); const s = e.target.closest('[data-share]'); if (s) share(s.dataset.share); });
+
+// ---------- all games list (also the plain, accessible way in) ----------
+function openList() {
+  lastFocus = document.activeElement;
+  const L = $('list');
+  L.innerHTML = `<div class="panel">${SC}${X}<div class="body"><h2>All games</h2>${ITEMS.map((it, i) => `<button class="li" data-li="${i}"><span class="th">${cover(it)}</span><span><b>${esc(it.title)}</b><small>${it.kind === 'suggest' ? 'Pitch the next one' : STATUS[it.status] + (it.players ? ' · ' + esc(it.players) + ' players' : '')}</small></span></button>`).join('')}</div></div>`;
+  void L.offsetWidth; L.classList.add('open'); M.open = true;
+  setTimeout(() => { const b = L.querySelector('.li'); if (b) b.focus({ preventScroll: true }); }, 50);
+}
+$('list').addEventListener('click', (e) => {
+  if (e.target.id === 'list' || e.target.closest('[data-close]')) { closeAll(); return; }
+  const b = e.target.closest('[data-li]'); if (!b) return;
+  const it = ITEMS[+b.dataset.li]; $('list').classList.remove('open');
+  const c = CARDS.find((x) => x.it === it); M.open = false;
+  if (c) { M.open = true; spinTo(c); openDetail(it); }
+});
+$('bList').addEventListener('click', openList);
+addEventListener('hashchange', () => { // a shared link to one game opens it
+  const h = decodeURIComponent(location.hash.slice(1)); const c = h && CARDS.find((x) => x.it.id === h);
+  if (c && !(M.open && $('dTitle') && $('dTitle').textContent === c.it.title)) { $('list').classList.remove('open'); spinTo(c); openDetail(c.it); }
+});
+
+// ---------- share ----------
+async function share(id) {
+  const url = location.origin + location.pathname + (id ? '#' + id : '');
+  const it = ITEMS.find((x) => x.id === id);
+  const data = { title: it ? it.title + ' · Nunchuck Studios' : 'Nunchuck Studios · Games', text: it ? it.tagline : 'Every Nunchuck Studios game in one place.', url };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { toast(url); }
+}
+$('bShare').addEventListener('click', () => share(''));
+let tt = 0;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+// ---------- start ----------
+function splash(done) {
+  const sp = $('splash');
+  const go = () => { if (sp.classList.contains('out')) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 800); done(); };
+  sp.addEventListener('click', go); addEventListener('keydown', go, { once: true });
+  const pad = setInterval(() => { try { const p = [...navigator.getGamepads()].find(Boolean); if (p && p.buttons.some((b) => b.pressed)) { clearInterval(pad); PADP[0] = true; PADP[9] = true; M.pad = true; go(); } } catch (e) { clearInterval(pad); } }, 100);
+  setTimeout(() => { clearInterval(pad); go(); }, QS.get('nosplash') || location.hash ? 0 : RM ? 1200 : 3000);
+}
+
+(async () => {
+  await load(); build();
+  // start with the first game facing front, then wind up
+  measure();
+  addEventListener('resize', measure);
+  let last = performance.now(), started = false;
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (started && !document.hidden) frame(dt);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  setHint();
+  splash(() => {
+    started = true; document.body.classList.add('ready');
+    if (!RM) { turn(-2.4, 0.5); M.wy = 3.2; M.wx = -0.4; M.idle = 1.2; }
+    setTimeout(() => { if (!M.drag && !M.target && !M.open && !M.dragged) spinTo(CARDS[0]); }, RM ? 0 : 1500); // land on the newest game
+    const h = decodeURIComponent(location.hash.slice(1));
+    const c = h && CARDS.find((x) => x.it.id === h);
+    if (c) { M.asm = 1; M.asmT = 2; Rot = [1, 0, 0, 0, 1, 0, 0, 0, 1]; spinTo(c); openDetail(c.it); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "games": [
+    {
+      "id": "scrapwar",
+      "title": "SCRAPWAR",
+      "tagline": "Junkyard mech co-op. Survive the waves, steal their parts.",
+      "about": "Pilot a junkyard mech with your crew. Hold out against endless waves, rip parts off the wrecks and bolt them onto your own machine, or face off in versus. Host a room, share the code, and up to six friends drop in.",
+      "url": "https://ethanlittlefield3-tech.github.io/scrapwar/",
+      "cover": "assets/scrapwar.jpg",
+      "accent": "#FFB21A",
+      "status": "beta",
+      "players": "1-6",
+      "devices": { "pc": "yes", "controller": "yes", "phone": "soon" }
+    }
+  ],
+  "suggest": {
+    "repo": "ethanlittlefield3-tech/nunchuck-studios"
+  }
+}

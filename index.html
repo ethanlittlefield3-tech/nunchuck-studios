@@ -320,6 +320,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const QS = new URLSearchParams(location.search);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STATUS = { live: 'LIVE', beta: 'BETA', dev: 'IN DEVELOPMENT', idea: 'YOUR IDEA' };
+const SHORT = { ...STATUS, dev: 'IN DEV' }; // fits beside the Online / Party tag on a card
 const DEV = { pc: 'PC', controller: 'Controller', phone: 'Phone' };
 const MODE = { online: ['ONLINE', 'Online', 'Everyone on their own screen, from anywhere.'], party: ['PARTY', 'Party', 'Same room: the game on the TV, everyone plays from their phone or laptop.'], mixed: ['MIXED', 'Online or party', 'Play online from anywhere, or together in one room on the TV.'] };
 const modeTag = (m) => MODE[m] ? `<span class="mode" title="${MODE[m][2]}"><svg class="ic" aria-hidden="true"><use href="#i-${m}"/></svg>${MODE[m][0]}</span>` : '';
@@ -344,7 +345,7 @@ const label = (it) => it.kind === 'suggest' ? 'Suggest a game' : `${it.title}, $
 
 function cardHTML(it) {
   return `<span class="sc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <div class="cv"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span>${modeTag(it.mode)}${cover(it)}</div>
+  <div class="cv"><i class="sweep"></i><span class="tag ${it.status}">${SHORT[it.status]}</span>${modeTag(it.mode)}${cover(it)}</div>
   <div class="meta"><b>${esc(it.title)}</b><small>${esc(it.tagline)}</small>
   <div class="row">${it.kind === 'suggest' ? '<span class="pl">Open to everyone</span>' : players(it.players)}<span class="dv">${devIcons(it.devices)}</span></div></div>`;
 }
@@ -469,7 +470,7 @@ function setFocus(c) {
   if (M.focus) M.focus.el.classList.remove('on');
   M.focus = c; c.el.classList.add('on');
   const t = $('nowT'); t.textContent = c.it.title; t.classList.remove('gl'); void t.offsetWidth; t.classList.add('gl');
-  $('nowK').textContent = c.it.kind === 'suggest' ? 'GOT AN IDEA?' : STATUS[c.it.status] + (c.it.players ? ' · ' + c.it.players + ' PLAYERS' : '') + (MODE[c.it.mode] ? ' · ' + MODE[c.it.mode][0] : '');
+  $('nowK').textContent = c.it.kind === 'suggest' ? 'GOT AN IDEA?' : SHORT[c.it.status] + (c.it.players ? ' · ' + c.it.players + ' PLAYERS' : '') + (MODE[c.it.mode] ? ' · ' + MODE[c.it.mode][0] : '');
 }
 
 // ---------- the wireframe globe and dust ----------

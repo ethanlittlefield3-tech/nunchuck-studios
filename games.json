@@ -1,10 +1,27 @@
 {
   "games": [
     {
+      "id": "kick-rocks",
+      "title": "KICK ROCKS",
+      "tagline": "Pixel space miners dig to a living planet's heart and kick it.",
+      "about": "Your ore hauler got pulled down by a planet that turns out to be alive. Burn down through four layers of fine-grain rock with up to seven crewmates, keep the Rig alive, learn skills, beat the Queen and the Broodmother, survive the Glass, and kick the heart. Story, crew votes and camp nights along the way. Swearing and gore on by default, with a switch to tone it down.",
+      "url": "https://ethanlittlefield3-tech.github.io/kick-rocks/",
+      "cover": "assets/kick-rocks.jpg",
+      "accent": "#3FD6C4",
+      "status": "dev",
+      "players": "1-7",
+      "mode": "online",
+      "devices": {
+        "pc": "yes",
+        "controller": "yes",
+        "phone": "yes"
+      }
+    },
+    {
       "id": "scrapwar",
       "title": "SCRAPWAR",
       "tagline": "Junkyard mech co-op. Survive the waves, steal their parts.",
-      "about": "Pilot a junkyard mech with your crew. Hold out against endless waves, rip parts off the wrecks and bolt them onto your own machine, or face off in versus. Host a room, share the code, and up to six friends drop in.",
+      "about": "Pilot a junkyard mech with your crew. Hold out against endless waves with a repair drone, salvage drafts and hacked-crewmate boss waves, or fight in Versus, Team Scrap, Hold the Core, Titan and Junk King, where one player rains junk from above. Three maps. Host a room, share the code, and up to six friends drop in.",
       "url": "https://ethanlittlefield3-tech.github.io/scrapwar/",
       "cover": "assets/scrapwar.jpg",
       "accent": "#FFB21A",
@@ -16,6 +33,39 @@
         "phone": "soon"
       },
       "mode": "online"
+    },
+    {
+      "id": "alex-homework-overload",
+      "title": "ALEX: HOMEWORK OVERLOAD",
+      "tagline": "Toys versus one very angry kid. Hide, rescue, escape.",
+      "about": "One player is ALEX, a giant furious about his homework. Everyone else is a toy hiding in a huge house. ALEX grabs toys and jars them; friends sneak in to twist the lid. Freeze among the decoys, set off distractions, and build an RC chopper to escape before sunrise.",
+      "url": "https://ethanlittlefield3-tech.github.io/alex-homework-overload/",
+      "cover": "assets/alex-homework-overload.jpg",
+      "accent": "#7FB8FF",
+      "status": "dev",
+      "players": "2-7",
+      "mode": "online",
+      "devices": {
+        "pc": "yes",
+        "controller": "yes",
+        "phone": "soon"
+      }
+    },
+    {
+      "id": "ae",
+      "title": "AE",
+      "tagline": "A drinking party pack. One TV, up to seven phones, bad decisions.",
+      "about": "Everyone builds a goofy body on their phone, then the night runs through short, story-driven mini games on the TV: police chases, junk-car races, bear camp, bomb defusing and more. Losers drink, winners hand out sips. A no-drinks switch turns it into points only. No app, no sign-up.",
+      "url": "https://ethanlittlefield3-tech.github.io/ae/",
+      "cover": "assets/ae.jpg",
+      "accent": "#FF6A2B",
+      "status": "dev",
+      "players": "2-7",
+      "mode": "party",
+      "devices": {
+        "pc": "yes",
+        "phone": "yes"
+      }
     }
   ],
   "suggest": {

@@ -1,21 +1,107 @@
 {
   "projects": [
     {
+      "id": "kick-rocks",
+      "title": "KICK ROCKS",
+      "repo": "ethanlittlefield3-tech/kick-rocks",
+      "url": "https://ethanlittlefield3-tech.github.io/kick-rocks/",
+      "color": "#3FD6C4",
+      "stage": "prototype",
+      "status": "building",
+      "next": [
+        "Skill trees and a special move for each of the seven",
+        "The first layer's guardian",
+        "The full descent to the planet's heart"
+      ],
+      "updates": [
+        {
+          "t": "2026-12-14T14:07:14Z",
+          "m": "Skills: three branches of four for each of the seven, and a special move each"
+        },
+        {
+          "t": "2026-12-14T13:33:09Z",
+          "m": "Each of the seven gets a moment of their own, and the rock grows back"
+        },
+        {
+          "t": "2026-12-14T12:49:00Z",
+          "m": "Calls put to the crew in the middle of a layer, and the crew's diary"
+        },
+        {
+          "t": "2026-12-14T12:36:52Z",
+          "m": "The story, part three: what earlier crews left, the planet's mood, and a crew vote at every camp night"
+        },
+        {
+          "t": "2026-12-14T11:43:24Z",
+          "m": "The story, part one: every layer its own rock and look, spore walkers and their clouds"
+        },
+        {
+          "t": "2026-12-14T10:31:58Z",
+          "m": "First chapter: the tool belt, building and glass crawlers"
+        }
+      ]
+    },
+    {
       "id": "arlo-kitty-heist",
       "title": "ARLO’S KITTY HEIST",
       "repo": "ethanlittlefield3-tech/arlo-kitty-heist",
       "url": "https://ethanlittlefield3-tech.github.io/arlo-kitty-heist/",
       "color": "#FF8A2A",
       "stage": "prototype",
-      "status": "building",
+      "status": "paused",
       "next": [
         "The pink cuddle room hideout",
         "A stash and unlocks between heists",
         "A second house: Grandma's Cottage"
       ],
       "updates": [
-        { "t": "2026-12-14T07:51:56Z", "m": "Phase 2, the first heist: 1 to 4 cats sneak the Golden Tuna Can out of the Suburb House past the owner and the Roomba, on nine shared lives" },
-        { "t": "2026-12-14T05:49:53Z", "m": "Phase 1, Kitchen Chaos: up to 7 cats knock 27 things off the counters" }
+        {
+          "t": "2026-12-14T14:16:33Z",
+          "m": "Tester fixes: the owner follows you down the stairs, the phone hint fades, smoother on slower machines"
+        },
+        {
+          "t": "2026-12-14T07:39:18Z",
+          "m": "Phase 2, the first heist: 1 to 4 cats sneak the Golden Tuna Can out of the Suburb House past the owner and the Roomba, on nine shared lives"
+        },
+        {
+          "t": "2026-12-14T06:19:48Z",
+          "m": "Storybook toon look: toon colors, ink outlines and a painted kitchen"
+        },
+        {
+          "t": "2026-12-14T05:47:58Z",
+          "m": "Phase 1, Kitchen Chaos: up to 7 cats knock 27 things off the counters"
+        }
+      ]
+    },
+    {
+      "id": "alex-homework-overload",
+      "title": "ALEX: HOMEWORK OVERLOAD",
+      "repo": "ethanlittlefield3-tech/alex-homework-overload",
+      "url": "https://ethanlittlefield3-tech.github.io/alex-homework-overload/",
+      "color": "#7FB8FF",
+      "stage": "prototype",
+      "status": "testing",
+      "next": [
+        "Hunt and hide: ALEX searches, toys get jarred and rescued",
+        "Find the parts and build the RC chopper",
+        "Haul it out and escape before ALEX catches you"
+      ],
+      "updates": [
+        {
+          "t": "2026-12-14T09:18:48Z",
+          "m": "Controls: quick taps between slow frames always count"
+        },
+        {
+          "t": "2026-12-14T08:49:34Z",
+          "m": "A fuller house with a clearer layout; ALEX walks past clutter, toys get under furniture"
+        },
+        {
+          "t": "2026-12-14T07:43:10Z",
+          "m": "Stairs no longer block doorways, toys climb only when asked and run under beds and sofas"
+        },
+        {
+          "t": "2026-12-14T05:25:39Z",
+          "m": "Phase 1: the house"
+        }
       ]
     },
     {
@@ -32,12 +118,30 @@
         "Garage and HUD polish"
       ],
       "updates": [
-        { "t": "2026-12-14T03:21:54Z", "m": "Smoke test (host + 2 friends, solo) on every push" },
-        { "t": "2026-12-14T01:10:09Z", "m": "Hazard consoles, fuel depots with spreading fire, burning wrecks, venting gas tanks and jump pads" },
-        { "t": "2026-12-14T01:01:03Z", "m": "Garage look customization, presets, part compare, HUD compass, damage numbers, MVP results" },
-        { "t": "2026-12-14T01:00:14Z", "m": "Visual effects pass: damage states, fuller explosions, ambience, weather per match" },
-        { "t": "2026-12-14T00:20:21Z", "m": "Boss super weapons with limited shots, and a clearer scavenge prompt" },
-        { "t": "2026-12-14T00:04:46Z", "m": "Xbox controller support: analog move and aim, triggers fire, light rumble" }
+        {
+          "t": "2026-12-14T03:21:54Z",
+          "m": "Smoke test (host + 2 friends, solo) on every push"
+        },
+        {
+          "t": "2026-12-14T01:10:09Z",
+          "m": "Hazard consoles, fuel depots with spreading fire, burning wrecks, venting gas tanks and jump pads"
+        },
+        {
+          "t": "2026-12-14T01:01:03Z",
+          "m": "Garage look customization, presets, part compare, HUD compass, damage numbers, MVP results"
+        },
+        {
+          "t": "2026-12-14T01:00:14Z",
+          "m": "Visual effects pass: damage states, fuller explosions, ambience, weather per match"
+        },
+        {
+          "t": "2026-12-14T00:20:21Z",
+          "m": "Boss super weapons with limited shots, and a clearer scavenge prompt"
+        },
+        {
+          "t": "2026-12-14T00:04:46Z",
+          "m": "Xbox controller support: analog move and aim, triggers fire, light rumble"
+        }
       ]
     }
   ]

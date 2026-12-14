@@ -743,9 +743,8 @@ function drawLab() {
   $('src').textContent = LAB.live ? 'Straight from each game’s GitHub pushes. Refreshes every few minutes.' : 'Showing the last saved updates. Live updates come back when GitHub can be reached.';
   $('liveTag').style.visibility = LAB.live ? 'visible' : 'hidden';
   // radar blips: angle from the name, distance from the stage (the middle is launch)
-  LAB.blips = P.map((p) => {
-    let h = 0; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const ang = (h % 360) / 180 * Math.PI, rr = [0.86, 0.62, 0.38, 0.14][STAGES.indexOf(p.stage)];
+  LAB.blips = P.map((p, i) => {
+    const ang = -Math.PI * 0.75 + i / Math.max(1, P.length) * Math.PI * 2, rr = [0.86, 0.62, 0.38, 0.14][STAGES.indexOf(p.stage)];
     const age = p.ups[0] ? (Date.now() - p.ups[0].t) / 3600000 : 999;
     return { p, ang, rr, heat: Math.max(0.15, 1 - Math.log10(1 + age) / 2.2), flare: 0 };
   });
@@ -784,8 +783,13 @@ function radarFrame(dt) {
     g.beginPath(); g.arc(x, y, 6 + (t * b.heat % 1) * 16 * b.heat, 0, 6.29); g.stroke();
     g.globalAlpha = 0.35 + 0.65 * hot; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 14 * hot;
     g.beginPath(); g.arc(x, y, 5 + (LAB.hi === b.p.id ? 2 : 0), 0, 6.29); g.fill(); g.shadowBlur = 0;
-    g.globalAlpha = 0.5 + 0.5 * hot; g.fillStyle = '#EDF3EA'; g.font = `700 ${Math.max(11, w / 30)}px Oxanium, sans-serif`;
-    g.textAlign = x > c ? 'right' : 'left'; g.fillText(b.p.title, x + (x > c ? -12 : 12), y + 4); g.globalAlpha = 1;
+    g.globalAlpha = 0.5 + 0.5 * hot; g.fillStyle = '#EDF3EA'; g.font = `700 ${Math.max(10, w / 34)}px Oxanium, sans-serif`;
+    const cx = Math.cos(b.ang), sy = Math.sin(b.ang), name = b.p.title.split(':')[0];
+    let al = cx > 0.35 ? 'left' : cx < -0.35 ? 'right' : 'center', lx = x + cx * 13, ly = y + sy * 13 + (Math.abs(cx) <= 0.35 ? Math.sign(sy || 1) * 6 : 0);
+    const tw = g.measureText(name).width; // keep the name inside the radar
+    if ((al === 'left' && lx + tw > w - 2) || (al === 'right' && lx - tw < 2)) { al = 'center'; lx = x; ly = y + 17; }
+    if (al === 'center') lx = Math.min(w - 2 - tw / 2, Math.max(2 + tw / 2, lx));
+    g.textAlign = al; g.textBaseline = 'middle'; g.fillText(name, lx, ly); g.textBaseline = 'alphabetic'; g.globalAlpha = 1;
   }
 }
 $('radar').addEventListener('click', (e) => { // tap a blip to jump to its panel

@@ -55,6 +55,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @keyframes sw{to{transform:translateY(360%)}}
 .tag{position:absolute;top:8px;left:8px;z-index:2;font:700 10.5px/1 var(--disp);letter-spacing:.16em;padding:5px 7px 4px;border-radius:3px;background:#0E1512e6;border:1px solid currentColor}
 .tag::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;animation:blink 1.4s steps(2) infinite}
+.mode{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;gap:5px;font:700 10.5px/1 var(--disp);letter-spacing:.14em;padding:4px 7px 4px 6px;border-radius:3px;background:#0E1512e6;border:1px solid #EDF3EA66;color:var(--ink)}
+.mode .ic{width:13px;height:13px;stroke-width:2}
+.panel .hero .mode{top:14px;right:60px;font-size:12px;padding:6px 9px 6px 8px}.panel .hero .mode .ic{width:15px;height:15px}
 .tag.live{color:var(--live)}.tag.beta{color:var(--beta)}.tag.dev{color:var(--dev)}.tag.idea{color:var(--ink)}
 @keyframes blink{50%{opacity:.25}}
 .card .meta{padding:9px 11px 11px}
@@ -262,6 +265,9 @@ body.lab #lab{opacity:1;visibility:visible;transition:opacity .35s}
   <symbol id="i-controller" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 4.3a2.2 2.2 0 0 1-3.9 1.2L15 15.5H9l-1.7 2.2a2.2 2.2 0 0 1-3.9-1.2L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.2" r=".6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-players" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></symbol>
+  <symbol id="i-online" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-party" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12" rx="1.5"/><path d="M8 20h8"/><rect x="4" y="14.5" width="4.5" height="7" rx="1" fill="#0E1512"/><rect x="15.5" y="14.5" width="4.5" height="7" rx="1" fill="#0E1512"/></symbol>
+  <symbol id="i-mixed" viewBox="0 0 24 24"><circle cx="8" cy="9" r="5.5"/><path d="M2.5 9h11M8 3.5c1.4 1.5 2 3.3 2 5.5s-.6 4-2 5.5"/><rect x="12" y="11" width="10" height="7" rx="1" fill="#0E1512"/><path d="M15 21h4"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
   <symbol id="logo" viewBox="0 0 100 100"><g fill="none" stroke="#EDF3EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30V18Q8 8 18 8H30"/><path d="M70 8H82Q92 8 92 18V30"/><path d="M92 70V82Q92 92 82 92H70"/><path d="M30 92H18Q8 92 8 82V70"/></g><g stroke="#EDF3EA" stroke-width="8" stroke-linecap="round"><line x1="38" y1="46" x2="38" y2="70"/><line x1="62" y1="46" x2="62" y2="70"/></g><path d="M38 46A12 12 0 0 1 62 46" stroke="#FF6A2B" stroke-width="4" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/></symbol>
@@ -308,13 +314,15 @@ body.lab #lab{opacity:1;visibility:visible;transition:opacity .35s}
 <script>
 'use strict';
 // games.json is the list. This copy is only used when the page is opened as a local file.
-const FALLBACK = {"games":[{"id":"scrapwar","title":"SCRAPWAR","tagline":"Junkyard mech co-op. Survive the waves, steal their parts.","about":"Pilot a junkyard mech with your crew.","url":"https://ethanlittlefield3-tech.github.io/scrapwar/","cover":"assets/scrapwar.jpg","accent":"#FFB21A","status":"beta","players":"1-6","devices":{"pc":"yes","controller":"yes","phone":"soon"}}],"suggest":{"repo":"ethanlittlefield3-tech/nunchuck-studios"}};
+const FALLBACK = {"games":[{"id":"scrapwar","title":"SCRAPWAR","tagline":"Junkyard mech co-op. Survive the waves, steal their parts.","about":"Pilot a junkyard mech with your crew.","url":"https://ethanlittlefield3-tech.github.io/scrapwar/","cover":"assets/scrapwar.jpg","accent":"#FFB21A","status":"beta","players":"1-6","mode":"online","devices":{"pc":"yes","controller":"yes","phone":"soon"}}],"suggest":{"repo":"ethanlittlefield3-tech/nunchuck-studios"}};
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const QS = new URLSearchParams(location.search);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STATUS = { live: 'LIVE', beta: 'BETA', dev: 'IN DEVELOPMENT', idea: 'YOUR IDEA' };
 const DEV = { pc: 'PC', controller: 'Controller', phone: 'Phone' };
+const MODE = { online: ['ONLINE', 'Online', 'Everyone on their own screen, from anywhere.'], party: ['PARTY', 'Party', 'Same room: the game on the TV, everyone plays from their phone or laptop.'], mixed: ['MIXED', 'Online or party', 'Play online from anywhere, or together in one room on the TV.'] };
+const modeTag = (m) => MODE[m] ? `<span class="mode" title="${MODE[m][2]}"><svg class="ic" aria-hidden="true"><use href="#i-${m}"/></svg>${MODE[m][0]}</span>` : '';
 let ITEMS = [], CARDS = [], SUGGEST_REPO = '';
 
 // ---------- data ----------
@@ -332,11 +340,11 @@ const ideaArt = () => `<div class="ideaart"><svg viewBox="0 0 100 100" aria-hidd
 const cover = (it) => it.kind === 'suggest' ? ideaArt() : `<img src="${esc(it.cover)}" alt="" loading="eager" decoding="async" draggable="false">`;
 const devIcons = (d) => Object.keys(DEV).filter((k) => d && d[k]).map((k) => `<svg class="ic ${d[k] === 'yes' ? 'yes' : 'soon'}" role="img" aria-label="${DEV[k]}${d[k] === 'yes' ? '' : ' coming soon'}"><use href="#i-${k}"/></svg>`).join('');
 const players = (p) => p ? `<span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-players"/></svg>${esc(p)}</span>` : '<span></span>';
-const label = (it) => it.kind === 'suggest' ? 'Suggest a game' : `${it.title}, ${STATUS[it.status]}${it.players ? ', ' + it.players.replace('-', ' to ') + ' players' : ''}`;
+const label = (it) => it.kind === 'suggest' ? 'Suggest a game' : `${it.title}, ${STATUS[it.status]}${it.players ? ', ' + it.players.replace('-', ' to ') + ' players' : ''}${MODE[it.mode] ? ', ' + MODE[it.mode][1] : ''}`;
 
 function cardHTML(it) {
   return `<span class="sc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  <div class="cv"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span>${cover(it)}</div>
+  <div class="cv"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span>${modeTag(it.mode)}${cover(it)}</div>
   <div class="meta"><b>${esc(it.title)}</b><small>${esc(it.tagline)}</small>
   <div class="row">${it.kind === 'suggest' ? '<span class="pl">Open to everyone</span>' : players(it.players)}<span class="dv">${devIcons(it.devices)}</span></div></div>`;
 }
@@ -461,7 +469,7 @@ function setFocus(c) {
   if (M.focus) M.focus.el.classList.remove('on');
   M.focus = c; c.el.classList.add('on');
   const t = $('nowT'); t.textContent = c.it.title; t.classList.remove('gl'); void t.offsetWidth; t.classList.add('gl');
-  $('nowK').textContent = c.it.kind === 'suggest' ? 'GOT AN IDEA?' : STATUS[c.it.status] + (c.it.players ? ' · ' + c.it.players + ' PLAYERS' : '');
+  $('nowK').textContent = c.it.kind === 'suggest' ? 'GOT AN IDEA?' : STATUS[c.it.status] + (c.it.players ? ' · ' + c.it.players + ' PLAYERS' : '') + (MODE[c.it.mode] ? ' · ' + MODE[c.it.mode][0] : '');
 }
 
 // ---------- the wireframe globe and dust ----------
@@ -641,10 +649,11 @@ function openDetail(it) {
       window.open(u, '_blank', 'noopener');
     });
   } else {
-    p.innerHTML = `${SC}${X}<div class="hero"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span><img src="${esc(it.cover)}" alt="${esc(it.title)} screenshot"></div>
+    p.innerHTML = `${SC}${X}<div class="hero"><i class="sweep"></i><span class="tag ${it.status}">${STATUS[it.status]}</span>${modeTag(it.mode)}<img src="${esc(it.cover)}" alt="${esc(it.title)} screenshot"></div>
     <div class="body"><h2 id="dTitle">${esc(it.title)}</h2><div class="tl">${esc(it.tagline)}</div>${it.about ? `<p>${esc(it.about)}</p>` : ''}
     <div class="stats">${it.players ? `<div class="stat"><span>PLAYERS</span><div>${esc(it.players)}</div></div>` : ''}
     <div class="stat"><span>STATUS</span><div>${STATUS[it.status]}</div></div>
+    ${MODE[it.mode] ? `<div class="stat" style="grid-column:1/-1"><span>HOW YOU PLAY</span><div><span class="dev"><svg class="ic" aria-hidden="true"><use href="#i-${it.mode}"/></svg>${MODE[it.mode][1]}</span></div><small style="display:block;color:var(--dim);font-size:13px;margin-top:5px">${MODE[it.mode][2]}</small></div>` : ''}
     <div class="stat" style="grid-column:1/-1"><span>PLAY ON</span><div>${devStats(it.devices)}</div></div></div>
     <div class="acts"><a class="play" href="${esc(it.url)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>PLAY</a>
     <button class="ghost" data-share="${esc(it.id)}"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button></div></div>`;
@@ -666,7 +675,7 @@ $('detail').addEventListener('click', (e) => { if (e.target.id === 'detail' || e
 function openList() {
   lastFocus = document.activeElement;
   const L = $('list');
-  L.innerHTML = `<div class="panel">${SC}${X}<div class="body"><h2>All games</h2>${ITEMS.map((it, i) => `<button class="li" data-li="${i}"><span class="th">${cover(it)}</span><span><b>${esc(it.title)}</b><small>${it.kind === 'suggest' ? 'Pitch the next one' : STATUS[it.status] + (it.players ? ' · ' + esc(it.players) + ' players' : '')}</small></span></button>`).join('')}</div></div>`;
+  L.innerHTML = `<div class="panel">${SC}${X}<div class="body"><h2>All games</h2>${ITEMS.map((it, i) => `<button class="li" data-li="${i}"><span class="th">${cover(it)}</span><span><b>${esc(it.title)}</b><small>${it.kind === 'suggest' ? 'Pitch the next one' : STATUS[it.status] + (it.players ? ' · ' + esc(it.players) + ' players' : '') + (MODE[it.mode] ? ' · ' + MODE[it.mode][1] : '')}</small></span></button>`).join('')}</div></div>`;
   void L.offsetWidth; L.classList.add('open'); M.open = true;
   setTimeout(() => { const b = L.querySelector('.li'); if (b) b.focus({ preventScroll: true }); }, 50);
 }

@@ -19,11 +19,13 @@ Live at https://ethanlittlefield3-tech.github.io/nunchuck-studios/
   "cover": "assets/mygame.jpg",
   "status": "live",
   "players": "1-4",
+  "mode": "party",
   "devices": { "pc": "yes", "controller": "yes", "phone": "soon" }
 }
 ```
 
 - `status` is `live`, `beta` or `dev` (shows as In development).
+- `mode` is `online` (everyone on their own screen, from anywhere), `party` (same room, game on the TV, phones or laptops as controllers) or `mixed` (both).
 - `devices` lists `pc`, `controller` and `phone`, each `yes` or `soon`. Leave one out to hide it.
 - Add `"hidden": true` to take a game off the page without deleting it.
 

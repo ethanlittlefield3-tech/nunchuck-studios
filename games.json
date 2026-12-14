@@ -10,7 +10,12 @@
       "accent": "#FFB21A",
       "status": "beta",
       "players": "1-6",
-      "devices": { "pc": "yes", "controller": "yes", "phone": "soon" }
+      "devices": {
+        "pc": "yes",
+        "controller": "yes",
+        "phone": "soon"
+      },
+      "mode": "online"
     }
   ],
   "suggest": {

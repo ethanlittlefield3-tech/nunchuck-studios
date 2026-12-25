@@ -117,38 +117,6 @@
       ]
     },
     {
-      "id": "arlo-kitty-heist",
-      "title": "ARLO’S KITTY HEIST",
-      "repo": "ethanlittlefield3-tech/arlo-kitty-heist",
-      "url": "https://ethanlittlefield3-tech.github.io/arlo-kitty-heist/",
-      "color": "#FF8A2A",
-      "stage": "prototype",
-      "status": "paused",
-      "next": [
-        "The pink cuddle room hideout",
-        "A stash and unlocks between heists",
-        "A second house: Grandma's Cottage"
-      ],
-      "updates": [
-        {
-          "t": "2026-12-14T14:16:33Z",
-          "m": "Tester fixes: the owner follows you down the stairs, the phone hint fades, smoother on slower machines"
-        },
-        {
-          "t": "2026-12-14T07:39:18Z",
-          "m": "Phase 2, the first heist: 1 to 4 cats sneak the Golden Tuna Can out of the Suburb House past the owner and the Roomba, on nine shared lives"
-        },
-        {
-          "t": "2026-12-14T06:19:48Z",
-          "m": "Storybook toon look: toon colors, ink outlines and a painted kitchen"
-        },
-        {
-          "t": "2026-12-14T05:47:58Z",
-          "m": "Phase 1, Kitchen Chaos: up to 7 cats knock 27 things off the counters"
-        }
-      ]
-    },
-    {
       "id": "scrapwar",
       "title": "SCRAPWAR",
       "repo": "ethanlittlefield3-tech/scrapwar",
